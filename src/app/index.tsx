@@ -6,7 +6,7 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { LumiSays } from '@/components/Lumi';
 import { Screen } from '@/components/Screen';
-import { isSQLiteAvailable } from '@/db';
+import { getSQLiteStatus } from '@/db';
 import { colors, fonts, radius } from '@/theme';
 
 /**
@@ -15,6 +15,7 @@ import { colors, fonts, radius } from '@/theme';
  * « à faire / en cours / fait ») viendra avec la PR streak.
  */
 export default function HomeScreen() {
+  const sqlite = getSQLiteStatus();
   return (
     <Screen style={styles.root}>
       <View style={styles.top}>
@@ -26,10 +27,9 @@ export default function HomeScreen() {
         </Link>
       </View>
 
-      {!isSQLiteAvailable && (
+      {!sqlite.ok && (
         <AppText style={styles.warning}>
-          SQLite n'est pas disponible dans cette version d'Expo Go : rien ne sera enregistré.
-          Utilise le development build (voir README).
+          SQLite n'est pas disponible : rien ne sera enregistré. ({sqlite.reason})
         </AppText>
       )}
 

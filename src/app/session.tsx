@@ -5,6 +5,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { LumiSays } from '@/components/Lumi';
 import { Screen } from '@/components/Screen';
+import { getSQLiteStatus } from '@/db';
 import { CardStep } from '@/features/session/components/CardStep';
 import { StoryReader } from '@/features/session/components/StoryReader';
 import { useSession } from '@/features/session/useSession';
@@ -51,7 +52,7 @@ export default function SessionScreen() {
     case 'unavailable':
       content = (
         <Message
-          text="SQLite n'est pas disponible dans cette version d'Expo Go : impossible d'enregistrer ta progression."
+          text={`SQLite n'est pas disponible, impossible d'enregistrer ta progression. Détail : ${unavailableReason()}`}
           onClose={close}
         />
       );
@@ -68,6 +69,11 @@ export default function SessionScreen() {
   }
 
   return <Screen>{content}</Screen>;
+}
+
+function unavailableReason(): string {
+  const status = getSQLiteStatus();
+  return status.ok ? 'inconnu' : status.reason;
 }
 
 function Message({ text, onClose }: { text: string; onClose: () => void }) {
