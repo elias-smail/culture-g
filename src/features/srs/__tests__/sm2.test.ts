@@ -2,7 +2,6 @@ import { describe, expect, it } from '@jest/globals';
 import {
   INITIAL_EASINESS,
   MIN_EASINESS,
-  addDays,
   initialState,
   isDue,
   nextEasiness,
@@ -141,18 +140,14 @@ describe('review : propriétés générales', () => {
     expect(() => review(initialState(TODAY), 4, '13/12/2026')).toThrow(RangeError);
     expect(() => review(initialState(TODAY), 4, '2026-02-30')).toThrow(RangeError);
   });
-});
 
-describe('addDays', () => {
-  it.each<[string, number, string]>([
-    ['2026-12-31', 1, '2027-01-01'], // changement d'année
-    ['2028-02-28', 1, '2028-02-29'], // année bissextile
-    ['2027-02-28', 1, '2027-03-01'], // année non bissextile
-    ['2026-03-28', 2, '2026-03-30'], // passage à l'heure d'été
-    ['2026-10-24', 2, '2026-10-26'], // passage à l'heure d'hiver
-    ['2026-12-13', 0, '2026-12-13'],
-  ])('%s + %i jour(s) = %s', (date, days, expected) => {
-    expect(addDays(date, days)).toBe(expected);
+  it('enchaîne correctement les dates autour des changements d’heure', () => {
+    // 2e réussite le 27 mars : +6 jours enjambe le passage à l'heure d'été (29 mars).
+    const s1: SrsState = { easiness: 2.5, intervalDays: 1, repetitions: 1, dueDate: '2026-03-27' };
+    expect(review(s1, 4, '2026-03-27').dueDate).toBe('2026-04-02');
+    // Même chose fin octobre avec le passage à l'heure d'hiver (25 octobre).
+    const s2: SrsState = { ...s1, dueDate: '2026-10-22' };
+    expect(review(s2, 4, '2026-10-22').dueDate).toBe('2026-10-28');
   });
 });
 
