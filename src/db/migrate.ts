@@ -17,5 +17,6 @@ export async function migrate(db: SQLiteDatabase): Promise<void> {
       await db.execAsync(`PRAGMA user_version = ${v + 1}`);
     });
   }
-  // TODO (PR contenu) : importer src/content/*.json dans les tables cards/stories.
+  // TODO (PR synchro du contenu, #11) : upsert de src/content/*.json dans
+  // stories et cards à chaque lancement, via storyToRow / cardToRow (src/db/rows.ts).
 }
