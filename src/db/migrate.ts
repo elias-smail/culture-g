@@ -3,8 +3,8 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { MIGRATIONS } from './schema';
 
 /**
- * Appelée une fois au lancement par <SQLiteProvider onInit={migrate}>.
- * Applique les migrations que la base n'a pas encore.
+ * Applique les migrations que la base n'a pas encore. Appelée au lancement
+ * par initDatabase (src/db/init.ts), juste avant la synchro du contenu.
  */
 export async function migrate(db: SQLiteDatabase): Promise<void> {
   await db.execAsync('PRAGMA foreign_keys = ON;');
@@ -17,6 +17,4 @@ export async function migrate(db: SQLiteDatabase): Promise<void> {
       await db.execAsync(`PRAGMA user_version = ${v + 1}`);
     });
   }
-  // TODO (PR synchro du contenu, #11) : upsert de src/content/*.json dans
-  // stories et cards à chaque lancement, via storyToRow / cardToRow (src/db/rows.ts).
 }

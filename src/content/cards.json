@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "id": "histoire-001-1",
+    "storyId": "histoire-001",
+    "question": "Quelle assemblée Louis XVI convoque-t-il au printemps 1789 ?",
+    "answer": "Les États généraux",
+    "distractors": [
+      "Le Sénat",
+      "L'Assemblée constituante",
+      "La Convention"
+    ],
+    "explanation": "Les États généraux réunissent les trois ordres : clergé, noblesse et tiers état."
+  },
+  {
+    "id": "histoire-001-2",
+    "storyId": "histoire-001",
+    "question": "Où les députés du tiers état prêtent-ils serment le 20 juin 1789 ?",
+    "answer": "Dans la salle du Jeu de paume",
+    "distractors": [
+      "Dans la galerie des Glaces",
+      "À l'Hôtel de Ville de Paris",
+      "Dans la cathédrale Notre-Dame"
+    ]
+  },
+  {
+    "id": "histoire-001-3",
+    "storyId": "histoire-001",
+    "question": "Quelle est la date de la prise de la Bastille ?",
+    "answer": "Le 14 juillet 1789",
+    "distractors": [
+      "Le 4 août 1789",
+      "Le 20 juin 1789",
+      "Le 10 août 1792"
+    ]
+  },
+  {
+    "id": "histoire-001-4",
+    "storyId": "histoire-001",
+    "question": "Quel texte de 1789 affirme que les hommes naissent libres et égaux en droits ?",
+    "answer": "La Déclaration des droits de l'homme et du citoyen",
+    "distractors": [
+      "Le Code civil",
+      "La Constitution de 1791",
+      "Le serment du Jeu de paume"
+    ]
+  }
+]

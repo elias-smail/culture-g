@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "id": "histoire-001",
+    "theme": "histoire",
+    "order": 1,
+    "title": "L'été où tout a basculé",
+    "segments": [
+      {
+        "text": "Printemps 1789. Le royaume est ruiné, le pain coûte cher, et Louis XVI n'a plus le choix : il convoque à Versailles les **États généraux**, une assemblée du clergé, de la noblesse et du tiers état qu'aucun roi n'avait réunie depuis 1614.",
+        "cardId": "histoire-001-1"
+      },
+      {
+        "text": "Très vite, les députés du tiers état se sentent écartés. Le 20 juin, trouvant leur salle fermée, ils s'installent dans une salle de **jeu de paume** voisine et jurent de ne pas se séparer avant d'avoir donné une Constitution à la France.",
+        "cardId": "histoire-001-2"
+      },
+      {
+        "text": "À Paris, la tension monte. Le **14 juillet 1789**, la foule, venue chercher de la poudre, prend d'assaut la Bastille, forteresse-prison devenue le symbole de l'arbitraire royal.",
+        "cardId": "histoire-001-3"
+      },
+      {
+        "text": "Le 26 août, l'Assemblée adopte la **Déclaration des droits de l'homme et du citoyen** : « Les hommes naissent et demeurent libres et égaux en droits. »",
+        "cardId": "histoire-001-4"
+      }
+    ],
+    "outro": "En quatre mois à peine, le roi n'est plus le seul à décider : la nation est entrée en scène."
+  }
+]
