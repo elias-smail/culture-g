@@ -1,5 +1,6 @@
 export { DATABASE_NAME } from './constants';
-export { DatabaseProvider, isSQLiteAvailable } from './DatabaseProvider';
+export { DatabaseProvider } from './DatabaseProvider';
+export { getSQLiteStatus, type SQLiteStatus } from './sqliteStatus';
 export { initDatabase } from './init';
 export { useDb } from './useDb';
 export { migrate } from './migrate';
