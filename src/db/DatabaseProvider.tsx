@@ -10,7 +10,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
   // require() au lieu d'un import en haut du fichier : le module n'est chargé
-  // que si on sait qu'il se charge sans erreur (voir sqliteStatus.ts).
+  // que si on sait que son module natif existe (voir sqliteStatus.ts).
   const { SQLiteProvider } = require('expo-sqlite') as typeof import('expo-sqlite');
   return (
     <SQLiteProvider databaseName={DATABASE_NAME} onInit={initDatabase}>
