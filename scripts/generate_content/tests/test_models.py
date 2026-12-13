@@ -209,3 +209,18 @@ def test_carte_active_sans_passage(data: dict) -> None:
         ContentBundle.model_validate(data)
     data["cards"][-1]["retired"] = True
     ContentBundle.model_validate(data)  # retirée, elle a le droit de ne plus avoir de passage
+
+
+# --- le contenu réellement embarqué dans l'app -----------------------------------
+
+CONTENT_DIR = FIXTURE.parents[1]
+
+
+def test_contenu_embarque_valide() -> None:
+    """stories.json + cards.json (ce que l'app recopie dans SQLite) respectent toutes les règles."""
+    data = {
+        "stories": json.loads((CONTENT_DIR / "stories.json").read_text(encoding="utf-8")),
+        "cards": json.loads((CONTENT_DIR / "cards.json").read_text(encoding="utf-8")),
+    }
+    bundle = ContentBundle.model_validate(data)
+    assert bundle.stories, "le contenu embarqué ne doit pas être vide"
