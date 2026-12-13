@@ -1,34 +1,33 @@
+import { requireOptionalNativeModule } from 'expo';
+
 /**
  * SQLite est-il utilisable dans l'app qui fait tourner le JS ?
  *
- * Certaines versions d'Expo Go n'embarquent pas le module natif d'expo-sqlite.
- * Importer expo-sqlite plante alors au démarrage : on teste donc avant.
+ * Certaines versions d'Expo Go (SDK 58) n'embarquent pas le module natif
+ * d'expo-sqlite (« ExpoSQLite »). Importer expo-sqlite lève alors une erreur
+ * dès son chargement. Pire : en mode développement, cette erreur s'affiche
+ * en plein écran même si on l'attrape avec try/catch (l'écran rouge « Uncaught
+ * Error »), donc on ne tente PAS l'import pour tester.
  *
- * Avant, on testait avec requireOptionalNativeModule('ExpoSQLite'), au moment
- * où le fichier était chargé (tout au début du lancement). Sur un vrai
- * téléphone, ce test a répondu « absent » alors que SQLite marchait : faux
- * négatif. Maintenant :
- *   - on fait le VRAI test : charger expo-sqlite. S'il se charge, c'est bon ;
- *     s'il lève une erreur, on garde son message pour l'afficher ;
- *   - on le fait le plus tard possible (au premier appel, pendant le rendu),
- *     plus au chargement du fichier ;
- *   - le résultat est mémorisé : on ne teste qu'une fois.
+ * On demande simplement au pont natif si le module existe, avec
+ * requireOptionalNativeModule, qui renvoie null au lieu de lever une erreur.
+ * Le test est fait au premier appel (pendant le rendu) et mémorisé. Si le
+ * module manque, la solution est le development build (voir README).
  */
 export type SQLiteStatus = { ok: true } | { ok: false; reason: string };
 
 let cached: SQLiteStatus | undefined;
 
 export function getSQLiteStatus(): SQLiteStatus {
-  if (cached) return cached;
-  try {
-    const sqlite = require('expo-sqlite') as typeof import('expo-sqlite');
+  if (!cached) {
     cached =
-      typeof sqlite.SQLiteProvider === 'function'
+      requireOptionalNativeModule('ExpoSQLite') != null
         ? { ok: true }
-        : { ok: false, reason: 'expo-sqlite chargé, mais SQLiteProvider introuvable' };
-  } catch (error) {
-    cached = { ok: false, reason: error instanceof Error ? error.message : String(error) };
-    console.warn(`[culture-g] SQLite indisponible : ${cached.reason}`);
+        : {
+            ok: false,
+            reason:
+              "le module natif ExpoSQLite est absent de cette app. Utilise le development build (voir README).",
+          };
   }
   return cached;
 }
