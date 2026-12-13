@@ -1,4 +1,3 @@
-/** Nom du fichier SQLite sur le téléphone. */
-export const DATABASE_NAME = 'culture-g.db';
-
+export { DATABASE_NAME } from './constants';
+export { DatabaseProvider, isSQLiteAvailable } from './DatabaseProvider';
 export { migrate } from './migrate';

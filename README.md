@@ -21,6 +21,19 @@ Ensuite, chaque fois que tu enregistres un fichier, l'app se recharge toute seul
 
 Vérifier les types sans lancer l'app : `npm run typecheck`.
 
+### Si Expo Go affiche "SQLite n'est pas disponible" : le development build
+
+Expo Go est une app précompilée avec une liste fixe de modules natifs, et certaines versions SDK 58 n'embarquent pas SQLite. L'app démarre quand même, mais sans base de données. La solution, c'est un **development build** : ta propre version d'Expo Go, compilée avec exactement les modules natifs du projet. On le compile une fois dans le cloud d'Expo (EAS), et on ne le recompile que lorsqu'on ajoute un module natif.
+
+```bash
+npm install -g eas-cli                       # l'outil en ligne de commande d'EAS
+eas login                                    # ton compte Expo
+eas init                                     # lie le projet à ton compte (ajoute un projectId dans app.json)
+eas build --profile development --platform android
+```
+
+Le build prend 10 à 20 minutes. À la fin, EAS affiche un lien et un QR code : ouvre-le sur ton téléphone pour installer l'APK (autorise l'installation depuis une source inconnue si Android le demande). Ensuite, lance `npx expo start --tunnel` sur le PC, ouvre l'app "Culture G" installée (pas Expo Go), et elle se connecte au serveur comme Expo Go le ferait, avec le même rechargement automatique.
+
 ## Organisation du code
 
 ```
