@@ -39,6 +39,13 @@ Besoin : un script Python exécuté ponctuellement sur un ordinateur personnel, 
 4 thèmes, ~200 cartes et ~40 récits, relus ensuite par un humain. Pas de contrainte de
 latence : c'est un traitement par lots.
 
+État du dépôt sur `main` : le squelette `scripts/generate_content/` existe déjà.
+`requirements.txt` contient `anthropic`, et `generate.py` fixe `MODEL = "claude-sonnet-5-5"`,
+prend `--theme`, `--cards 50` et `--stories 10` par thème, et prévoit en TODO
+« appeler l'API par lots, demander du JSON structuré, valider (ids uniques, champs requis,
+3-5 cartes par récit) ». Cette recherche confirme cette direction et précise comment la
+mettre en œuvre (voir § 5 pour le choix Sonnet ou Opus).
+
 ## 2. Comparaison des API
 
 ### Prix par million de tokens (MTok)
@@ -179,6 +186,11 @@ et `response.usage` sur les premières réponses.
    factuelles à corriger pendant la relecture. Si l'étudiant veut réduire encore,
    Sonnet 5.5 est le repli naturel (moitié prix) ; Haiku 5.5 est quasi gratuit, mais à
    évaluer sur un échantillon avant de lui confier des faits historiques et scientifiques.
+   Le squelette actuel (`MODEL = "claude-sonnet-5-5"`) est donc un choix défendable ; passer à
+   `claude-opus-5-5` ne change qu'une constante et ~1 $ par génération. Le mieux : générer
+   2–3 récits avec chacun et comparer à la relecture.
+   Côté dépendances : épingler `anthropic>=2.20` et ajouter `pydantic` explicitement dans
+   `requirements.txt`.
 2. Le script attribue `id`, `theme`, `storyId` et `cardIds` ; le modèle ne produit que le
    texte.
 3. Toujours vérifier `stop_reason`, valider avec Pydantic et relancer les requêtes en échec.
