@@ -14,8 +14,14 @@
  * ce qui rend le module trivial à tester. C'est la couche base de données qui
  * lira/écrira SrsState dans la table card_state.
  *
+ * Toutes les dates sont des jours LOCAUX (fuseau du téléphone) au format
+ * AAAA-MM-JJ. L'appelant obtient « aujourd'hui » avec todayLocal() de
+ * src/lib/date.ts, jamais avec new Date().toISOString() qui donne la date UTC.
+ *
  * Référence : P. Wozniak, "SuperMemo 2" (1987), https://super-memory.com/english/ol/sm2.htm
  */
+
+import { addDays, assertIsoDate, type IsoDate } from '../../lib/date';
 
 /** Note donnée après une révision. */
 export type Quality = 0 | 1 | 2 | 3 | 4 | 5;
@@ -28,8 +34,8 @@ export interface SrsState {
   intervalDays: number;
   /** Nombre de bonnes réponses d'affilée. */
   repetitions: number;
-  /** Date de la prochaine révision, format AAAA-MM-JJ. */
-  dueDate: string;
+  /** Jour local de la prochaine révision, format AAAA-MM-JJ. */
+  dueDate: IsoDate;
 }
 
 /** Facteur de facilité d'une carte neuve. */
@@ -40,7 +46,7 @@ export const MIN_EASINESS = 1.3;
 export const PASSING_QUALITY = 3;
 
 /** État d'une carte jamais vue : à réviser aujourd'hui. */
-export function initialState(today: string): SrsState {
+export function initialState(today: IsoDate): SrsState {
   assertIsoDate(today);
   return { easiness: INITIAL_EASINESS, intervalDays: 0, repetitions: 0, dueDate: today };
 }
@@ -67,7 +73,7 @@ export function nextEasiness(easiness: number, quality: Quality): number {
  * - Note < 3 (raté) : on repart de zéro, la carte revient demain.
  * - Dans les deux cas, le facteur de facilité est mis à jour.
  */
-export function review(state: SrsState, quality: Quality, today: string): SrsState {
+export function review(state: SrsState, quality: Quality, today: IsoDate): SrsState {
   assertQuality(quality);
   assertIsoDate(today);
 
@@ -98,42 +104,20 @@ export function review(state: SrsState, quality: Quality, today: string): SrsSta
 }
 
 /** La carte doit-elle être révisée ce jour-là ? (en retard compris) */
-export function isDue(state: SrsState, today: string): boolean {
+export function isDue(state: SrsState, today: IsoDate): boolean {
   assertIsoDate(today);
   // Les dates AAAA-MM-JJ se comparent correctement comme des chaînes.
   return state.dueDate <= today;
 }
 
-/**
- * Ajoute n jours à une date AAAA-MM-JJ.
- * On calcule en UTC pour ne pas être piégé par les changements d'heure
- * (un jour de 23 h ou 25 h en mars/octobre ferait sauter ou répéter une date).
- */
-export function addDays(isoDate: string, days: number): string {
-  assertIsoDate(isoDate);
-  const [y, m, d] = isoDate.split('-').map(Number);
-  const date = new Date(Date.UTC(y, m - 1, d + days));
-  return date.toISOString().slice(0, 10);
-}
-
 // --- Garde-fous -------------------------------------------------------------
 // TypeScript vérifie les types à la compilation, mais une note qui vient de la
 // base ou d'un écran peut très bien valoir 7 ou 3.5 à l'exécution.
+// (La vérification des dates, assertIsoDate, vit dans src/lib/date.ts.)
 
 function assertQuality(quality: number): asserts quality is Quality {
   if (!Number.isInteger(quality) || quality < 0 || quality > 5) {
     throw new RangeError(`Note SM-2 invalide : ${quality} (attendu un entier de 0 à 5)`);
-  }
-}
-
-function assertIsoDate(value: string): void {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    throw new RangeError(`Date invalide : "${value}" (attendu AAAA-MM-JJ)`);
-  }
-  const [y, m, d] = value.split('-').map(Number);
-  const date = new Date(Date.UTC(y, m - 1, d));
-  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) {
-    throw new RangeError(`Date inexistante : "${value}"`);
   }
 }
 
