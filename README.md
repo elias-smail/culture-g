@@ -21,6 +21,16 @@ Ensuite, chaque fois que tu enregistres un fichier, l'app se recharge toute seul
 
 Vérifier les types sans lancer l'app : `npm run typecheck`.
 
+Lancer les tests unitaires (Jest, avec le preset `jest-expo`) :
+
+```powershell
+npm test                 # lance tous les tests une fois
+npm run test:watch       # relance les tests à chaque sauvegarde de fichier
+npx jest sm2             # ne lance que les fichiers de test dont le nom contient "sm2"
+```
+
+Les tests vivent à côté du code qu'ils testent, dans des dossiers `__tests__/` (par exemple `src/features/srs/__tests__/sm2.test.ts`).
+
 ### Si Expo Go affiche "SQLite n'est pas disponible" : le development build
 
 Expo Go est une app précompilée avec une liste fixe de modules natifs, et certaines versions SDK 58 n'embarquent pas SQLite. L'app démarre quand même, mais sans base de données. La solution, c'est un **development build** : ta propre version d'Expo Go, compilée avec exactement les modules natifs du projet. On le compile une fois dans le cloud d'Expo (EAS), et on ne le recompile que lorsqu'on ajoute un module natif.
