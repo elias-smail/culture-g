@@ -1,3 +1,51 @@
 # Culture G
 
-App mobile de culture générale (React Native / Expo).
+App mobile de culture générale, 5 à 10 minutes par jour. Chaque session commence par un mini-récit qui introduit 3 à 5 notions, puis enchaîne sur les cartes du jour, planifiées par l'algorithme de répétition espacée SM-2. Quatre thèmes en V1 : histoire, géographie, sciences, arts.
+
+Stack : React Native + Expo (TypeScript), Android d'abord. Base SQLite locale. Contenu généré par un script Python avec l'IA, puis relu.
+
+## Lancer l'app sur ton téléphone Android
+
+Il te faut Node.js 22 ou plus récent (`node -v` pour vérifier) et l'app **Expo Go** installée depuis le Play Store.
+
+```bash
+git clone https://github.com/elias-smail/culture-g.git
+cd culture-g
+npm install          # télécharge les dépendances dans node_modules/
+npx expo start       # lance le serveur de développement (Metro)
+```
+
+Un QR code s'affiche dans le terminal. Ouvre Expo Go sur ton téléphone, choisis "Scan QR code", et l'app se charge. Le téléphone et l'ordi doivent être sur le même Wi-Fi. Si ça ne passe pas (Wi-Fi d'école ou de résidence qui isole les appareils), lance `npx expo start --tunnel` : la connexion passe alors par internet au lieu du réseau local.
+
+Ensuite, chaque fois que tu enregistres un fichier, l'app se recharge toute seule sur le téléphone (c'est le "Fast Refresh").
+
+Vérifier les types sans lancer l'app : `npm run typecheck`.
+
+## Organisation du code
+
+```
+src/
+  app/                  écrans (Expo Router : un fichier = un écran)
+    _layout.tsx         layout racine : ouvre la base SQLite + navigation
+    index.tsx           accueil (streak, bouton "Commencer")
+    session.tsx         session du jour (récit puis cartes)
+    settings.tsx        réglages (heure du rappel)
+  features/             la logique métier, sans interface
+    srs/sm2.ts          algorithme SM-2
+    session/            déroulé d'une session
+    streak/             calcul de la streak
+  db/                   couche SQLite (schéma, migrations)
+  content/              cartes et récits embarqués (JSON)
+  components/           composants d'interface réutilisables
+  types/                types partagés (Card, Story, Theme)
+scripts/
+  generate_content/     script Python de génération du contenu
+```
+
+L'idée : les écrans (`app/`) affichent, la logique (`features/`) décide, la base (`db/`) stocke. Garder SM-2 dans un fichier sans React permet de le tester tout seul, sans lancer l'app.
+
+## Feuille de route
+
+V1, une PR par étape : SM-2 + tests, contenu (script + 200 cartes + ~40 récits), écran de session, streak, notification quotidienne.
+
+Plus tard : actualité, Supabase pour plusieurs utilisateurs, FSRS, statistiques, motivation et rétention.
